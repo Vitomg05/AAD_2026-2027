@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="dataSourceStorageLocal" created-in="IU-262.10968.63">
+    <data-source name="aadtex_db@localhost" uuid="63bb906c-6354-40f9-b2d0-99a64f2b1271">
+      <database-info product="" version="" jdbc-version="" driver-name="" driver-version="" dbms="POSTGRES" />
+      <secret-storage>master_key</secret-storage>
+      <user-name>aadtex_db</user-name>
+      <schema-mapping />
+    </data-source>
+  </component>
+</project>

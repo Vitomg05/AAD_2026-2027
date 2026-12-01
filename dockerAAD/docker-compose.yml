@@ -4,9 +4,9 @@ services:
     container_name: postgres
     restart: always
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 1234
-      POSTGRES_DB: aad
+      POSTGRES_DB: aadtex_db
+      POSTGRES_USER: aadtex_user
+      POSTGRES_PASSWORD: aadtex_pass
     ports:
       - "5432:5432"
     volumes:
