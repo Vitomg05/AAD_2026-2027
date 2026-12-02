@@ -1,119 +1,108 @@
 package com.vmacgar473.aad.repository;
 
-import com.vmacgar473.aad.config.PostgresqlDriver;
 import com.vmacgar473.aad.model.Sale;
 import com.vmacgar473.aad.model.SaleDetail;
+import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.simple.SimpleJdbcCall;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigDecimal;
-import java.sql.*;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Repositorio JDBC para cabecera de ventas, líneas de detalle y funciones PL/pgSQL.
+ * Repositorio Spring JDBC para ventas, detalles y función PL/pgSQL.
  */
 @Slf4j
 @Repository
 @RequiredArgsConstructor
-public class SaleRepository {
+public class SaleRepository implements CrudRepository<Sale, Integer> {
 
-    private final PostgresqlDriver driver;
+    private final JdbcTemplate jdbcTemplate;
+    private SimpleJdbcCall calculateTotalCall;
 
+    /**
+     * Inicializa el invocador de la función PL/pgSQL tras la inyección de JdbcTemplate.
+     */
+    @PostConstruct
+    void init() {
+        this.calculateTotalCall = new SimpleJdbcCall(jdbcTemplate)
+                .withFunctionName("calcular_total_ventas_tienda");
+    }
+
+    @Override
+    public Sale create(Sale sale) {
+        String sql = "INSERT INTO venta (id_tienda, total) VALUES (?, ?) RETURNING id_venta";
+        Integer generatedId = jdbcTemplate.queryForObject(sql, Integer.class, sale.storeId(), sale.total());
+        log.debug("Cabecera de venta creada con ID {}", generatedId);
+        return Sale.builder()
+                .id(generatedId)
+                .storeId(sale.storeId())
+                .saleDate(sale.saleDate())
+                .total(sale.total())
+                .build();
+    }
+
+    /**
+     * Alias semántico utilizado por la capa de servicios para crear la cabecera.
+     */
     public Sale createHeader(Sale sale) {
-        String sql = "INSERT INTO venta (id_tienda, total) VALUES (?, ?)";
-        try {
-            Connection conn = driver.getConnection();
-            try (PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-                ps.setInt(1, sale.storeId());
-                ps.setBigDecimal(2, sale.total());
-                ps.executeUpdate();
-                try (ResultSet rs = ps.getGeneratedKeys()) {
-                    if (rs.next()) {
-                        return new Sale(rs.getInt(1), sale.storeId(), sale.saleDate(), sale.total());
-                    }
-                }
-            } finally {
-                if (conn.getAutoCommit()) conn.close();
-            }
-            return sale;
-        } catch (SQLException e) {
-            log.error("Error al crear cabecera de venta: {}", e.getMessage());
-            throw new RuntimeException("Error al crear cabecera de venta", e);
-        }
+        return create(sale);
     }
 
+    /**
+     * Inserta una línea individual en la tabla detalle_venta.
+     */
     public void createDetail(Integer saleId, SaleDetail detail) {
-        createDetailsBatch(saleId, List.of(detail));
+        String sql = "INSERT INTO detalle_venta (id_venta, id_producto, cantidad, precio_unitario) VALUES (?, ?, ?, ?)";
+        jdbcTemplate.update(sql, saleId, detail.productId(), detail.quantity(), detail.unitPrice());
     }
 
+    /**
+     * Inserta múltiples líneas de detalle en lote mediante batchUpdate.
+     */
     public void createDetailsBatch(Integer saleId, List<SaleDetail> details) {
         String sql = "INSERT INTO detalle_venta (id_venta, id_producto, cantidad, precio_unitario) VALUES (?, ?, ?, ?)";
-        try {
-            Connection conn = driver.getConnection();
-            try (PreparedStatement ps = conn.prepareStatement(sql)) {
-                for (SaleDetail d : details) {
-                    ps.setInt(1, saleId);
-                    ps.setInt(2, d.productId());
-                    ps.setInt(3, d.quantity());
-                    ps.setBigDecimal(4, d.unitPrice());
-                    ps.addBatch();
-                }
-                ps.executeBatch();
-            } finally {
-                if (conn.getAutoCommit()) conn.close();
-            }
-        } catch (SQLException e) {
-            log.error("Error al insertar detalles de venta ID {}: {}", saleId, e.getMessage());
-            throw new RuntimeException("Error al insertar detalles de venta", e);
-        }
+        jdbcTemplate.batchUpdate(sql, details, details.size(), (ps, d) -> {
+            ps.setInt(1, saleId);
+            ps.setInt(2, d.productId());
+            ps.setInt(3, d.quantity());
+            ps.setBigDecimal(4, d.unitPrice());
+        });
     }
 
+    @Override
     public Sale findById(Integer id) {
         String sql = "SELECT id_venta, id_tienda, fecha_venta, total FROM venta WHERE id_venta = ?";
-        try (Connection conn = driver.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? EntityMapper.mapSale(rs) : null;
-            }
-        } catch (SQLException e) {
-            log.error("Error al buscar venta ID {}: {}", id, e.getMessage());
-            throw new RuntimeException("Error al buscar venta", e);
-        }
+        List<Sale> results = jdbcTemplate.query(sql, EntityMapper.SALE_ROW_MAPPER, id);
+        return results.stream().findFirst().orElse(null);
     }
 
+    @Override
     public List<Sale> findAll() {
         String sql = "SELECT id_venta, id_tienda, fecha_venta, total FROM venta ORDER BY id_venta";
-        List<Sale> sales = new ArrayList<>();
-        try (Connection conn = driver.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                sales.add(EntityMapper.mapSale(rs));
-            }
-            return sales;
-        } catch (SQLException e) {
-            log.error("Error al listar ventas: {}", e.getMessage());
-            throw new RuntimeException("Error al listar ventas", e);
-        }
+        return jdbcTemplate.query(sql, EntityMapper.SALE_ROW_MAPPER);
     }
 
+    @Override
+    public boolean update(Sale sale) {
+        String sql = "UPDATE venta SET id_tienda = ?, total = ? WHERE id_venta = ?";
+        return jdbcTemplate.update(sql, sale.storeId(), sale.total(), sale.id()) > 0;
+    }
+
+    @Override
+    public boolean delete(Integer id) {
+        String sql = "DELETE FROM venta WHERE id_venta = ?";
+        return jdbcTemplate.update(sql, id) > 0;
+    }
+
+    /**
+     * Invoca la función PL/pgSQL 'calcular_total_ventas_tienda' mediante SimpleJdbcCall.
+     */
     public BigDecimal calculateTotalSalesByStore(Integer storeId) {
-        String sql = "{ ? = call calcular_total_ventas_tienda(?) }";
-        try (Connection conn = driver.getConnection();
-             CallableStatement cs = conn.prepareCall(sql)) {
-            cs.registerOutParameter(1, Types.NUMERIC);
-            cs.setInt(2, storeId);
-            cs.execute();
-            return cs.getBigDecimal(1);
-        } catch (SQLException e) {
-            log.error("Error al invocar función PL/pgSQL para tienda {}: {}", storeId, e.getMessage());
-            throw new RuntimeException("Error calculando total de ventas por tienda", e);
-        }
+        BigDecimal total = calculateTotalCall.executeFunction(BigDecimal.class, storeId);
+        return total != null ? total : BigDecimal.ZERO;
     }
 }

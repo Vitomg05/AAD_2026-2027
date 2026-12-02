@@ -1,6 +1,5 @@
 package com.vmacgar473.aad.service;
 
-import com.vmacgar473.aad.config.PostgresqlDriver;
 import com.vmacgar473.aad.model.Product;
 import com.vmacgar473.aad.model.Sale;
 import com.vmacgar473.aad.model.SaleDetail;
@@ -8,11 +7,9 @@ import com.vmacgar473.aad.model.Store;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.math.BigDecimal;
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.Statement;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -22,8 +19,12 @@ import static org.junit.jupiter.api.Assertions.*;
 @DisplayName("Suite 2: Evaluación Completa de Lógica de Negocio y Transacciones ACID")
 public class AadTexServicesTest {
 
+    private static Store activeStore;
+    private static Product activeProduct1;
+    private static Product activeProduct2;
+
     @Autowired
-    private PostgresqlDriver postgresqlDriver;
+    private JdbcTemplate jdbcTemplate;
 
     @Autowired
     private StoreService storeService;
@@ -33,10 +34,6 @@ public class AadTexServicesTest {
 
     @Autowired
     private SaleService saleService;
-
-    private static Store activeStore;
-    private static Product activeProduct1;
-    private static Product activeProduct2;
 
     @Test
     @Order(1)
@@ -124,30 +121,36 @@ public class AadTexServicesTest {
 
         assertNotNull(sale.id(), "La venta debe haber sido persistida con ID asignado");
         assertEquals(0, new BigDecimal("170.00").compareTo(sale.total()), "El cálculo del total de la venta debe ser 170.00 €");
+
+        // Verificamos con JdbcTemplate que las 2 líneas de detalle se persistieron correctamente
+        Integer detailsCount = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM detalle_venta WHERE id_venta = ?", Integer.class, sale.id());
+        assertEquals(2, detailsCount, "La venta debe tener exactamente 2 líneas en detalle_venta");
     }
 
     @Test
     @Order(4)
     @DisplayName("04. SaleService: Prueba Crítica de Rollback Transaccional ante Fallo de Integridad")
-    void testProcessSaleRollbackOnFailure() throws Exception {
+    void testProcessSaleRollbackOnFailure() {
         assertNotNull(activeStore);
 
         int salesCountBefore = countSalesInDb();
 
-        // Producto inexistente ID 999999 forzará un fallo de FK en detalle_venta
-        int invalidProductId = 999999;
+        // Producto inexistente ID 999999 forzará un fallo de FK en detalle_venta tras insertar la primera línea
+        Integer invalidProductId = 999999;
         List<SaleDetail> invalidDetails = List.of(
+                SaleDetail.builder().productId(activeProduct1.id()).quantity(1).unitPrice(activeProduct1.price()).build(),
                 SaleDetail.builder().productId(invalidProductId).quantity(1).unitPrice(new BigDecimal("50.00")).build()
         );
 
-        // Se espera que el servicio lance excepción al detectar el fallo en la transacción
-        assertThrows(RuntimeException.class, () -> {
-            saleService.processSale(activeStore.id(), invalidDetails);
-        }, "El servicio debe lanzar RuntimeException tras hacer rollback");
+        // Se espera que el servicio lance RuntimeException (DataIntegrityViolationException) y Spring haga rollback
+        assertThrows(RuntimeException.class,
+                () -> saleService.processSale(activeStore.id(), invalidDetails),
+                "El servicio debe lanzar RuntimeException tras hacer rollback");
 
         int salesCountAfter = countSalesInDb();
 
-        // Verificación ACID: El rollback manual debe haber deshecho la cabecera insertada previamente
+        // Verificación ACID: El rollback automático de @Transactional debe haber deshecho la cabecera insertada
         assertEquals(salesCountBefore, salesCountAfter, "El total de ventas en BD debe ser idéntico al inicial (Rollback ejecutado)");
     }
 
@@ -163,14 +166,8 @@ public class AadTexServicesTest {
         assertTrue(totalFacturado.compareTo(BigDecimal.ZERO) > 0, "La función PL/pgSQL debe devolver el total acumulado de las ventas de la tienda");
     }
 
-    private int countSalesInDb() throws Exception {
-        try (Connection conn = postgresqlDriver.getConnection();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery("SELECT COUNT(*) FROM venta")) {
-            if (rs.next()) {
-                return rs.getInt(1);
-            }
-        }
-        return 0;
+    private int countSalesInDb() {
+        Integer count = jdbcTemplate.queryForObject("SELECT COUNT(*) FROM venta", Integer.class);
+        return count != null ? count : 0;
     }
 }

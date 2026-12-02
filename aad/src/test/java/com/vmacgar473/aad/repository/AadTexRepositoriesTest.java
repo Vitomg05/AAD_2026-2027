@@ -2,7 +2,6 @@ package com.vmacgar473.aad.repository;
 
 import com.vmacgar473.aad.model.Product;
 import com.vmacgar473.aad.model.Sale;
-import com.vmacgar473.aad.model.SaleDetail;
 import com.vmacgar473.aad.model.Store;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,8 +14,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
-@DisplayName("Suite 1: Evaluación Completa de Repositorios JDBC (CRUD + SQL)")
+@DisplayName("Suite 1: Evaluación Completa de Repositorios Spring JDBC (CRUD + SQL)")
 public class AadTexRepositoriesTest {
+
+    private static Store testStore;
+    private static Product testProduct;
 
     @Autowired
     private StoreRepository storeRepository;
@@ -26,9 +28,6 @@ public class AadTexRepositoriesTest {
 
     @Autowired
     private SaleRepository saleRepository;
-
-    private static Store testStore;
-    private static Product testProduct;
 
     @Test
     @Order(1)
@@ -130,7 +129,7 @@ public class AadTexRepositoriesTest {
 
     @Test
     @Order(4)
-    @DisplayName("04. Prevention de SQL Injection mediante PreparedStatement")
+    @DisplayName("04. Prevención de SQL Injection mediante consultas parametrizadas")
     void testSqlInjectionProtectionInRepo() {
         String maliciousInput = "' OR '1'='1";
         Store maliciousStore = Store.builder()
@@ -149,40 +148,38 @@ public class AadTexRepositoriesTest {
 
     @Test
     @Order(5)
-    @DisplayName("05. SaleRepository: Cabecera, Detalles, Búsquedas e Invocación CallableStatement")
-    void testSaleRepositoryOperations() throws Exception {
+    @DisplayName("05. SaleRepository: CREATE, FIND_BY_ID, FIND_ALL, UPDATE y DELETE")
+    void testSaleRepositoryOperations() {
         assertNotNull(testStore);
         assertNotNull(testProduct);
 
-        // Crear Venta Cabecera
         Sale saleHeader = Sale.builder()
                 .storeId(testStore.id())
                 .total(new BigDecimal("99.90"))
                 .build();
 
-        Sale createdSale = saleRepository.createHeader(saleHeader);
-        assertNotNull(createdSale.id(), "La cabecera de la venta debe generar un ID");
-
-        // Crear Detalle
-        SaleDetail detail = SaleDetail.builder()
-                .saleId(createdSale.id())
-                .productId(testProduct.id())
-                .quantity(2)
-                .unitPrice(testProduct.price())
-                .build();
-
-        saleRepository.createDetail(createdSale.id(), detail);
+        // CREATE
+        Sale createdSale = saleRepository.create(saleHeader);
+        assertNotNull(createdSale.id(), "La venta debe generar un ID");
 
         // FIND_BY_ID & FIND_ALL
         Sale fetchedSale = saleRepository.findById(createdSale.id());
         assertNotNull(fetchedSale);
-
         List<Sale> allSales = saleRepository.findAll();
-        assertFalse(allSales.isEmpty());
+        assertTrue(allSales.stream().anyMatch(s -> s.id().equals(createdSale.id())));
 
-        // Invocación de CallableStatement (Función PL/pgSQL)
-        BigDecimal calculatedTotal = saleRepository.calculateTotalSalesByStore(testStore.id());
-        assertNotNull(calculatedTotal);
-        assertTrue(calculatedTotal.compareTo(BigDecimal.ZERO) >= 0);
+        // UPDATE
+        Sale updatedSale = Sale.builder()
+                .id(createdSale.id())
+                .storeId(testStore.id())
+                .total(new BigDecimal("120.00"))
+                .build();
+        assertTrue(saleRepository.update(updatedSale));
+        assertEquals(0, new BigDecimal("120.00").compareTo(saleRepository.findById(createdSale.id()).total()));
+
+        // DELETE y comprobación de borrado idempotente
+        assertTrue(saleRepository.delete(createdSale.id()));
+        assertNull(saleRepository.findById(createdSale.id()));
+        assertFalse(saleRepository.delete(createdSale.id()));
     }
 }

@@ -5,7 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="80884793-1790-4faf-bc62-a178e98ce4c9" name="Changes" comment="Práctica RA2_act1">
+      <change afterPath="$PROJECT_DIR$/aad/src/main/resources/schema.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/sqldialects.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/aad/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/config/DatabaseProperties.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/config/PostgresqlDriver.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/config/SqlScriptRunner.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/EntityMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/EntityMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/ProductRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/ProductRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/SaleRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/SaleRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/StoreRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/StoreRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/ProductService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/ProductService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/SaleService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/SaleService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/StoreService.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/StoreService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/resources/sql/ddl/01_schema.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/main/resources/sql/ddl/02_procedures.sql" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/test/java/com/vmacgar473/aad/repository/AadTexRepositoriesTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/test/java/com/vmacgar473/aad/repository/AadTexRepositoriesTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/aad/src/test/java/com/vmacgar473/aad/service/AadTexServicesTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/test/java/com/vmacgar473/aad/service/AadTexServicesTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -30,7 +48,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="main" />
+        <entry key="$PROJECT_DIR$" value="ra2_act1" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -70,61 +88,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000047620031693" />
-      <entry key="MS500" value="1.0885219463490263" />
-      <entry key="S2" value="2.023910339233316" />
-      <entry key="S5" value="3.6377691148222655" />
-      <entry key="S10" value="4.90106906385266" />
-      <entry key="S30" value="6.1760962745804315" />
-      <entry key="S60" value="6.596294487716722" />
-      <entry key="M2" value="7.054913259518736" />
-      <entry key="M5" value="8.418519057898312" />
-      <entry key="M10" value="11.566019860835636" />
-      <entry key="M15" value="16.58399225828363" />
-      <entry key="M30" value="35.07437074507662" />
-      <entry key="H1" value="62.167312004098015" />
-      <entry key="H2" value="87.77184558717416" />
-      <entry key="H4" value="106.11652209684883" />
-      <entry key="D1" value="125.55229735069884" />
-      <entry key="W1" value="129.35187882381737" />
+      <entry key="MS100" value="3.18639678916931E-6" />
+      <entry key="MS500" value="0.11494794522699087" />
+      <entry key="S2" value="1.5185182245461708" />
+      <entry key="S5" value="2.699590101703254" />
+      <entry key="S10" value="3.2830889170036697" />
+      <entry key="S30" value="3.7817399449169065" />
+      <entry key="S60" value="4.593015645398431" />
+      <entry key="M2" value="7.11635171625026" />
+      <entry key="M5" value="11.883847352357476" />
+      <entry key="M10" value="16.06133714499913" />
+      <entry key="M15" value="20.02422405713041" />
+      <entry key="M30" value="34.95120386999902" />
+      <entry key="H1" value="62.24952782379704" />
+      <entry key="H2" value="92.51324397943709" />
+      <entry key="H4" value="116.18807300333226" />
+      <entry key="D1" value="142.737045814647" />
+      <entry key="W1" value="148.08327784179977" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.0933763295943486E-67" />
-      <entry key="S2" value="2.35834962430584E-17" />
-      <entry key="S5" value="2.2337948009310372E-7" />
-      <entry key="S10" value="4.7263038575217974E-4" />
-      <entry key="S30" value="0.07801068469834356" />
-      <entry key="S60" value="0.2912116598105395" />
-      <entry key="M2" value="0.6861944889314232" />
-      <entry key="M5" value="1.959158426859442" />
-      <entry key="M10" value="4.362262536936085" />
-      <entry key="M15" value="6.422213682130328" />
-      <entry key="M30" value="10.606192511927665" />
-      <entry key="H1" value="15.160172329929992" />
-      <entry key="H2" value="19.398339355696386" />
-      <entry key="H4" value="22.591148275257396" />
-      <entry key="D1" value="26.156640953668134" />
-      <entry key="W1" value="26.876468531676224" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000003655252" />
+      <entry key="M2" value="1.000024310927217" />
+      <entry key="M5" value="1.0324946059997941" />
+      <entry key="M10" value="1.5618011953679478" />
+      <entry key="M15" value="2.637816810740567" />
+      <entry key="M30" value="6.356113755556667" />
+      <entry key="H1" value="11.773313089587383" />
+      <entry key="H2" value="17.352611696327404" />
+      <entry key="H4" value="21.741950421341695" />
+      <entry key="D1" value="26.786982088204326" />
+      <entry key="W1" value="27.821875285151517" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.959268687344041" />
-      <entry key="MS500" value="1.0795077183312238" />
-      <entry key="S2" value="2.0196165511185815" />
-      <entry key="S5" value="3.6344278606621647" />
-      <entry key="S10" value="4.899107770964378" />
-      <entry key="S30" value="6.248360519842394" />
-      <entry key="S60" value="6.87779912974019" />
-      <entry key="M2" value="7.7292556688898095" />
-      <entry key="M5" value="10.36380783083403" />
-      <entry key="M10" value="15.912700983321706" />
-      <entry key="M15" value="22.9907100523155" />
-      <entry key="M30" value="45.667316475648654" />
-      <entry key="H1" value="77.31765764280891" />
-      <entry key="H2" value="107.16371949471362" />
-      <entry key="H4" value="128.70384190261043" />
-      <entry key="D1" value="151.7081881765837" />
-      <entry key="W1" value="156.228236946715" />
+      <entry key="MS100" value="4.280783301133425E-4" />
+      <entry key="MS500" value="0.28155299714919707" />
+      <entry key="S2" value="2.0954987642429357" />
+      <entry key="S5" value="3.4926175861125652" />
+      <entry key="S10" value="4.171765664749756" />
+      <entry key="S30" value="4.742708153750551" />
+      <entry key="S60" value="5.573182866257294" />
+      <entry key="M2" value="8.106277915615053" />
+      <entry key="M5" value="12.911969286042186" />
+      <entry key="M10" value="17.61903018166788" />
+      <entry key="M15" value="22.656679307461673" />
+      <entry key="M30" value="41.29991790957454" />
+      <entry key="H1" value="74.01550115886494" />
+      <entry key="H2" value="109.86022665318424" />
+      <entry key="H4" value="137.92641886831748" />
+      <entry key="D1" value="169.5232734495091" />
+      <entry key="W1" value="175.90504080965886" />
     </decayedShown>
   </component>
   <component name="OptimizeOnSaveOptions">
@@ -142,44 +160,49 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Docker.dockerAAD: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.All in aad.executor&quot;: &quot;Run&quot;,
-    &quot;JUnit.java in aad.executor&quot;: &quot;Run&quot;,
-    &quot;RequestMappingsPanelOrder0&quot;: &quot;0&quot;,
-    &quot;RequestMappingsPanelOrder1&quot;: &quot;1&quot;,
-    &quot;RequestMappingsPanelWidth0&quot;: &quot;75&quot;,
-    &quot;RequestMappingsPanelWidth1&quot;: &quot;75&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
-    &quot;Spring Boot.AadApplication.executor&quot;: &quot;Run&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;ra2__act1&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;G:/Mi unidad/2 DAM/AccesoDatos/PortApps/intellij-idea-portable/AAD_2026-2027&quot;,
-    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Project&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settings.project.maven.repository.indices&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Docker.dockerAAD: Compose Deployment.executor": "Run",
+    "JUnit.All in aad.executor": "Run",
+    "JUnit.java in aad.executor": "Run",
+    "Maven.aad [clean].executor": "Run",
+    "Maven.aad [test].executor": "Run",
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "Spring Boot.AadApplication.executor": "Run",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "ra2__act2",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "G:/Mi unidad/2 DAM/AccesoDatos/PortApps/intellij-idea-portable/AAD_2026-2027",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.settings.project.maven.repository.indices"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;postgresql&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="G:\Mi unidad\2 DAM\AccesoDatos\PortApps\intellij-idea-portable\AAD_2026-2027\aad\src\main\resources" />
+    </key>
     <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
       <recent name="com.vmacgar473.aad.service" />
     </key>
