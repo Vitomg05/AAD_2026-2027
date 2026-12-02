@@ -4,38 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="80884793-1790-4faf-bc62-a178e98ce4c9" name="Changes" comment="Código main limpio">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/.idea/sqldialects.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/config/DatabaseProperties.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/config/PostgresqlDriver.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/config/SqlScriptRunner.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/model/Product.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/model/Sale.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/model/SaleDetail.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/model/Store.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/CrudRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/EntityMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/ProductRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/SaleRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/repository/StoreRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/ProductService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/SaleService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/java/com/vmacgar473/aad/service/StoreService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/resources/sql/ddl/01_schema.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/main/resources/sql/ddl/02_procedures.sql" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/test/java/com/vmacgar473/aad/repository/AadTexRepositoriesTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/aad/src/test/java/com/vmacgar473/aad/service/AadTexServicesTest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_17_11_2026_13_47_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_17_11_2026_13_47__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_18_11_2026_10_22_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_18_11_2026_10_22__Changes_.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_27_10_2026_12_46_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Checkout_at_27_10_2026_12_46__Changes_.xml" beforeDir="false" />
+    <list default="true" id="80884793-1790-4faf-bc62-a178e98ce4c9" name="Changes" comment="Práctica RA2_act1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aad/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/aad/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/aad/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/aad/src/main/resources/application.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/dockerAAD/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/dockerAAD/docker-compose.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -100,61 +70,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0000013393830067" />
-      <entry key="S5" value="1.0044746831983988" />
-      <entry key="S10" value="1.0669555689689945" />
-      <entry key="S30" value="1.445629604842174" />
-      <entry key="S60" value="1.8371957088876154" />
-      <entry key="M2" value="2.2865176461779355" />
-      <entry key="M5" value="3.518590538877922" />
-      <entry key="M10" value="7.043845887856223" />
-      <entry key="M15" value="12.752311669730878" />
-      <entry key="M30" value="32.350922817812524" />
-      <entry key="H1" value="59.21249709899082" />
-      <entry key="H2" value="83.67899382914054" />
-      <entry key="H4" value="100.88402811779851" />
-      <entry key="D1" value="118.90199557207217" />
-      <entry key="W1" value="122.40337033436529" />
+      <entry key="MS100" value="1.0000047620031693" />
+      <entry key="MS500" value="1.0885219463490263" />
+      <entry key="S2" value="2.023910339233316" />
+      <entry key="S5" value="3.6377691148222655" />
+      <entry key="S10" value="4.90106906385266" />
+      <entry key="S30" value="6.1760962745804315" />
+      <entry key="S60" value="6.596294487716722" />
+      <entry key="M2" value="7.054913259518736" />
+      <entry key="M5" value="8.418519057898312" />
+      <entry key="M10" value="11.566019860835636" />
+      <entry key="M15" value="16.58399225828363" />
+      <entry key="M30" value="35.07437074507662" />
+      <entry key="H1" value="62.167312004098015" />
+      <entry key="H2" value="87.77184558717416" />
+      <entry key="H4" value="106.11652209684883" />
+      <entry key="D1" value="125.55229735069884" />
+      <entry key="W1" value="129.35187882381737" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="3.8916754527319526E-78" />
-      <entry key="MS500" value="3.296304497422248E-16" />
-      <entry key="S2" value="1.3474319181043054E-4" />
-      <entry key="S5" value="0.028301061969307345" />
-      <entry key="S10" value="0.1682292204898385" />
-      <entry key="S30" value="0.5566496865827586" />
-      <entry key="S60" value="0.838888265691529" />
-      <entry key="M2" value="1.3138874600493256" />
-      <entry key="M5" value="2.7642669242758555" />
-      <entry key="M10" value="5.319536284232856" />
-      <entry key="M15" value="7.300475027808791" />
-      <entry key="M30" value="11.111567768994354" />
-      <entry key="H1" value="15.219000790187108" />
-      <entry key="H2" value="19.070609387085703" />
-      <entry key="H4" value="21.981157362527632" />
-      <entry key="D1" value="25.2316684812376" />
-      <entry key="W1" value="25.88747580065907" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="3.0933763295943486E-67" />
+      <entry key="S2" value="2.35834962430584E-17" />
+      <entry key="S5" value="2.2337948009310372E-7" />
+      <entry key="S10" value="4.7263038575217974E-4" />
+      <entry key="S30" value="0.07801068469834356" />
+      <entry key="S60" value="0.2912116598105395" />
+      <entry key="M2" value="0.6861944889314232" />
+      <entry key="M5" value="1.959158426859442" />
+      <entry key="M10" value="4.362262536936085" />
+      <entry key="M15" value="6.422213682130328" />
+      <entry key="M30" value="10.606192511927665" />
+      <entry key="H1" value="15.160172329929992" />
+      <entry key="H2" value="19.398339355696386" />
+      <entry key="H4" value="22.591148275257396" />
+      <entry key="D1" value="26.156640953668134" />
+      <entry key="W1" value="26.876468531676224" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.500867304726139E-4" />
-      <entry key="MS500" value="0.20362689076755386" />
-      <entry key="S2" value="0.671835212454436" />
-      <entry key="S5" value="0.8798646560422512" />
-      <entry key="S10" value="1.1370993697854779" />
-      <entry key="S30" value="1.944340576304332" />
-      <entry key="S60" value="2.635605286333136" />
-      <entry key="M2" value="3.5721992359830526" />
-      <entry key="M5" value="6.2620074705149795" />
-      <entry key="M10" value="12.343857143710983" />
-      <entry key="M15" value="20.034815653845733" />
-      <entry key="M30" value="43.448404045623256" />
-      <entry key="H1" value="74.42150882775947" />
-      <entry key="H2" value="102.74317694536988" />
-      <entry key="H4" value="122.86142292958999" />
-      <entry key="D1" value="144.13293383840647" />
-      <entry key="W1" value="148.2907388347527" />
+      <entry key="MS100" value="0.959268687344041" />
+      <entry key="MS500" value="1.0795077183312238" />
+      <entry key="S2" value="2.0196165511185815" />
+      <entry key="S5" value="3.6344278606621647" />
+      <entry key="S10" value="4.899107770964378" />
+      <entry key="S30" value="6.248360519842394" />
+      <entry key="S60" value="6.87779912974019" />
+      <entry key="M2" value="7.7292556688898095" />
+      <entry key="M5" value="10.36380783083403" />
+      <entry key="M10" value="15.912700983321706" />
+      <entry key="M15" value="22.9907100523155" />
+      <entry key="M30" value="45.667316475648654" />
+      <entry key="H1" value="77.31765764280891" />
+      <entry key="H2" value="107.16371949471362" />
+      <entry key="H4" value="128.70384190261043" />
+      <entry key="D1" value="151.7081881765837" />
+      <entry key="W1" value="156.228236946715" />
     </decayedShown>
   </component>
   <component name="OptimizeOnSaveOptions">
@@ -285,7 +255,8 @@
     <MESSAGE value="chore: add gitignore rules for IntelliJ" />
     <MESSAGE value="ejercicios processTextFile y processBinaryFile" />
     <MESSAGE value="Código main limpio" />
-    <option name="LAST_COMMIT_MESSAGE" value="Código main limpio" />
+    <MESSAGE value="Práctica RA2_act1" />
+    <option name="LAST_COMMIT_MESSAGE" value="Práctica RA2_act1" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />

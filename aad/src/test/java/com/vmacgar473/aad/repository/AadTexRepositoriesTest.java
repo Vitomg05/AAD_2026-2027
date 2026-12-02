@@ -1,6 +1,5 @@
 package com.vmacgar473.aad.repository;
 
-import com.vmacgar473.aad.config.PostgresqlDriver;
 import com.vmacgar473.aad.model.Product;
 import com.vmacgar473.aad.model.Sale;
 import com.vmacgar473.aad.model.SaleDetail;
@@ -18,9 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 @DisplayName("Suite 1: Evaluación Completa de Repositorios JDBC (CRUD + SQL)")
 public class AadTexRepositoriesTest {
-
-    @Autowired
-    private PostgresqlDriver postgresqlDriver;
 
     @Autowired
     private StoreRepository storeRepository;
